@@ -1,0 +1,118 @@
+.users {
+  &__theme-switch {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    &-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      font-size: 24px;
+      width: 2.4em;
+      height: 1.2em;
+      background: #bdb9a6;
+      border-radius: 1em;
+      cursor: pointer;
+      position: relative;
+      transition: 0.3s ease;
+    }
+
+    &-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    &-thumb {
+      position: absolute;
+      top: 0.1em;
+      left: 0.1em;
+      width: 1em;
+      height: 1em;
+      border-radius: 50%;
+      background: $color-bg;
+      box-shadow: 0 0.1em 0.3em rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    &-input:checked+&-thumb {
+      transform: translateX(1.2em);
+      background: #212121;
+    }
+
+    &-icon {
+      font-size: 0.7em;
+      color: #ffb300;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    &-input:checked+&-thumb &-icon {
+      color: $color-bg;
+      transform: rotate(180deg);
+    }
+  }
+
+  &__filter {
+    display: flex !important;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 10px;
+  }
+
+  &__card {
+    max-width: 400px !important;
+    width: 100%;
+
+    &-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    transition: 0.3s;
+
+    &:hover {
+      box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px,
+        rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
+        rgba(0, 0, 0, 0.17) 0px 12px 13px,
+        rgba(0, 0, 0, 0.09) 0px -3px 5px !important;
+    }
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &-details {
+    &__card {
+      max-width: 800px;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    &__name {
+      font-family: $font-bold;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    &__city {
+      color: $color-caption;
+    }
+
+    td {
+      padding: 6px 12px !important;
+      font-size: 14px;
+    }
+  }
+}
